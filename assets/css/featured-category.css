@@ -1,0 +1,415 @@
+/* Section container */
+.featured-category-area {
+    width: 100%;
+    text-align: center;
+    padding: 30px 30px;
+    background: #fff;
+}
+
+/* Heading styles */
+.featured-header h2 {
+  font-family: Lato, Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgb(165, 165, 165);
+    margin-bottom: 10px;
+}
+
+.featured-header h1 {
+  font-family: Poppins, Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 36px;
+  color: rgb(36, 36, 36);
+    margin-bottom: 15px;
+}
+
+.featured-header p {
+  font-family: Lato, Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  color: rgb(118, 118, 118);
+    margin-bottom: 20px;
+}
+
+/* Category grid */
+.featured-categories {
+   padding: 50px 150px;
+   padding-left:15%;
+}
+
+/* Each category */
+.featured-category {
+    position: relative;
+    background-color:white;
+
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.featured-category:hover {
+    transform: translateY(-8px);
+}
+/* Make the whole card a positioning context */
+.featured-left a {
+    position: relative;
+    display: block;
+    color: #fff;              /* overlay text color */
+    text-decoration: none;
+    overflow: hidden;         /* clip the gradient to image bounds */
+  }
+  
+  /* Ensure image fills the card cleanly */
+  .featured-left .category-image img {
+    display: block;
+    /* width: 400px;
+    height: 200px; */
+  }
+  
+  /* Bottom gradient for readability */
+  .featured-left a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* background: linear-gradient(to top, rgba(165, 165, 165, 0.65) 0%, rgba(228, 228, 228, 0) 55%); */
+    pointer-events: none;     /* clicks go through to the link */
+    z-index: 1;
+  }
+  
+  /* Overlay texts */
+  .featured-left .category-name,
+  .featured-left .product-count {
+    position: absolute;
+    left: 14px;
+    z-index: 2;
+    margin: 0;                /* remove default margins */
+    line-height: 1.25;
+  }
+  
+  .featured-left .category-name {
+    bottom: 36px;             /* sits above the count */
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  
+  .featured-left .product-count {
+    bottom: 12px;             /* bottom-left */
+    font-size: .9rem;
+    opacity: .9;
+  }
+  
+.featured-category img {
+    width: 100%;
+    max-width: 230px;
+    /* height: 400px; */
+    object-fit: contain !important;
+    /* border-radius: 12px; */
+    transition: 0.3s ease;
+}
+
+.category-name {
+    font-size: 18px;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #000;
+    
+}
+
+.product-count {
+    font-size: 14px;
+    color: #000000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: block;
+}
+
+/* Show product count on hover */
+.featured-category:hover .product-count {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .featured-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .featured-categories {
+        grid-template-columns: 1fr;
+    }
+}
+.featured-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 20px;
+}
+
+.featured-left {
+    position: relative;
+    background-color: white
+
+}
+
+.featured-left img {
+    width: 100%;
+    /* margin-top: 50px; */
+    height: 100%;
+    object-fit: cover;
+}
+
+.featured-right {
+    display: grid;
+    margin-left: 3%;
+    width:550px!important;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    /* padding-left: 10%; */
+    /* padding-right: 10%; */
+}
+
+.featured-category {
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-category img {
+    /* width: 200px;
+    height: 400px; */
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.featured-category:hover img,
+.featured-left:hover img {
+    transform: scale(1.05);
+}
+
+.category-name {
+  font-family: Lato, Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgb(0, 0, 0);
+  text-transform: uppercase;
+  margin: 10px 0 5px;
+}
+
+
+.product-count {
+    font-size: 14px;
+    color: #ffffff;
+}
+/* Hide product count by default (desktop/hover devices) */
+@media (hover: hover) {
+    .featured-left .product-count,
+    .featured-right .featured-category .product-count {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+    }
+  
+    /* Show on hover or keyboard focus */
+    .featured-left a:hover .product-count,
+    .featured-left a:focus .product-count,
+    .featured-left a:focus-visible .product-count,
+    .featured-right .featured-category a:hover .product-count,
+    .featured-right .featured-category a:focus .product-count,
+    .featured-right .featured-category a:focus-visible .product-count {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity .2s ease, transform .2s ease, visibility 0s;
+    }
+  }
+  
+  /* On touch devices (no hover), keep it visible so users can still see it */
+  @media (hover: none) {
+    .featured-left .product-count,
+    .featured-right .featured-category .product-count {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+  
+  /* Optional: make the count a subtle pill for readability */
+  .featured-left .product-count,
+  .featured-right .featured-category .product-count {
+    /* background: rgba(0,0,0,.55); */
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1.2;
+  }
+  
+
+  /* Make both left and right cards overlay-ready */
+.featured-left a,
+.featured-right .featured-category a {
+  position: relative;
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden; /* clip gradient to image */
+}
+
+/* Ensure images fill nicely */
+.featured-left .category-image,
+.featured-right .featured-category .category-image {
+  position: relative;
+}
+.featured-left .category-image img,
+.featured-right .featured-category .category-image img {
+  display: block;
+  width: 100%;
+  height: 485px; /* or height: 100%; object-fit: cover; if you set a fixed height */
+}
+
+/* Bottom fade for readability */
+.featured-left a::after,
+.featured-right .featured-category a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(to top, rgba(157, 50, 50, 0.65) 10%, rgba(0, 0, 0, 0) 55%); */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Overlay text positions */
+.featured-left .category-name,
+.featured-left .product-count,
+.featured-right .featured-category .category-name,
+.featured-right .featured-category .product-count {
+  position: absolute;
+  left: 14px;
+  z-index: 2;
+  margin: 0;
+  line-height: 1.25;
+  /* text-shadow: 0 1px 2px rgba(0,0,0,.35); */
+}
+
+.featured-left .category-name,
+.featured-right .featured-category .category-name {
+  bottom: 36px;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.featured-left .product-count,
+.featured-right .featured-category .product-count {
+  bottom: 12px;
+  font-size: .9rem;
+  opacity: .9;
+}
+
+/* (Optional) If your right items are short tiles, enforce a tidy ratio */
+.featured-right .featured-category .category-image {
+  /* aspect-ratio: 4 / 3;  Uncomment if you want consistent tile height */
+}
+.category-image-div{
+    /* height: 230px; */
+ 
+    width: 150px;
+}
+.category-image-div img{
+    /* padding-left: 10px; */
+    width: 400px !important;
+    
+    height: 225px !important;
+}
+.product-count {
+  font-family: Lato, Arial, Helvetica, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  color: rgb(90, 89, 89) !important;
+}
+.featured-right img {
+  /* border: 1px solid #aeaeae;           light gray border */
+  box-shadow: 2px 2px 2px rgba(0,0,0,0.15); /* subtle shadow */
+  /* border-radius: 4px;               optional rounded corners */
+}
+.featured-left{
+  margin-bottom: 10px;
+  box-shadow: 2px 2px 2px rgba(0,0,0,0.15); /* subtle shadow */
+
+}
+.featured-category a {
+  width : 250px;
+}
+.featured-category{
+  width : 250px;
+}
+/* Responsive */
+@media (max-width: 689px) {
+  .featured-header {
+      width: 100%;
+      padding: 0 10px;
+  }
+  .featured-category-area{
+    padding: 0px!important;
+  }
+  .featured-categories{
+    /* padding: 0 10%!important; */
+    width: 100%!important;
+    padding-left: 10%!important;
+    padding-right: 5%!important;
+  }
+  .featured-right{
+    width:100%!important;
+    margin-left: 0px;
+    padding: 0px;
+    grid-template-columns:  1fr 1fr;
+    gap: 15px;
+  }
+  .featured-right img{
+    width: 150px !important;
+    height: 150px !important;
+  }
+  
+}
+/* Mobile: stack them */
+@media (max-width: 1067px) {
+  .featured-left{
+    display: none;            /* full width */
+  }
+}
+
+/* --- Mobile / tablet --- */
+@media (max-width: 767px) {
+  .featured-grid {
+    grid-template-columns: 1fr; /* stack */
+    gap: 16px;
+  }
+
+  /* Left stays first because it's first in the DOM */
+  .featured-left .category-image img {
+    aspect-ratio: 4 / 3; /* taller on mobile */
+  }
+
+  .featured-right {
+    grid-template-columns: repeat(2, minmax(0,1fr)); /* 2-up grid on phones */
+    gap: 0px;
+  }
+
+  /* If you prefer 1 per row on very small screens, uncomment:
+  .featured-right { grid-template-columns: 1fr; }
+  */
+}
+
+/* --- General safety: avoid horizontal scroll --- */
+.featured-category-area,
+.featured-category-area * {
+  box-sizing: border-box;
+  max-width: 100%;
+}

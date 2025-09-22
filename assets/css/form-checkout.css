@@ -1,0 +1,177 @@
+/* Checkout two-column layout */
+
+body {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+body, html {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: hidden; /* prevents horizontal scroll */
+}
+
+.spc-checkout-wrap.woocommerce-flex-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  
+  .spc-checkout-wrap .checkout-main {
+    flex: 2;
+    min-width: 0;
+  }
+  
+  .spc-checkout-wrap .checkout-side {
+    flex: 1;
+    max-width: 420px;
+  }
+  
+  /* Mobile */
+  @media (max-width: 768px) {
+    .spc-checkout-wrap.woocommerce-flex-row {
+      flex-direction: column;
+    }
+    .spc-checkout-wrap .checkout-side {
+      max-width: 100%;
+    }
+  }
+  .woocommerce-billing-fields{
+    width: 90%;
+    margin-left: auto;
+  }
+  .spc-checkout-wrap.woocommerce-flex-row{
+    margin-right: 15%;
+  }
+  .woocommerce-info{
+    margin-left: 11%;
+    width: 30%;
+    font-family: Lato, Arial, Helvetica, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 22px;
+    color: rgb(36, 36, 36);    
+    background-color: #fff;
+    border-top-color: #fff;   
+  }
+  .woocommerce-info a{
+    color:#83b735
+  }
+
+
+
+
+
+
+  /* Shop Hero Section */
+.shop-hero {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 280px; /* adjust to match your design */
+    display: flex;
+    align-items: center;
+  }
+  
+  .shop-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35); /* darken for text contrast */
+  }
+  
+  .shop-hero__inner {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 16px;
+    color: #fff;
+  }
+  
+  .shop-hero__title {
+    font-size: 56px;
+    line-height: 1.1;
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+  
+  /* Categories row */
+  .shop-hero__categories {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+  }
+  
+  .shop-hero__cat {
+    flex: 0 1 auto;
+  }
+  
+  .shop-hero__cat-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 12px;
+  }
+  
+  .shop-hero__cat-link:hover,
+  .shop-hero__cat-link:focus {
+    text-decoration: none;
+    opacity: 0.9;
+  }
+  
+  /* Simple circular icon placeholder (you can swap for SVGs) */
+  .shop-hero__cat-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: inline-block;
+    opacity: 0.95;
+  }
+  
+  .shop-hero__cat-name {
+    font-family: Lato, Arial, Helvetica, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 16px;
+    line-height: 20px;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0 !important;   /* remove any extra outer space */
+    padding: 0 !important;  /* remove any extra inner space */
+  }
+  
+  .shop-hero__cat-count {
+    font-size: 14px;
+    font-family: Lato, Arial, Helvetica, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    color: rgba(255, 255, 255, 0.6);
+
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1;
+  }
+  
+  /* Responsive */
+  @media (max-width: 992px) {
+    .shop-hero__title { font-size: 42px; }
+  }
+  @media (max-width: 576px) {
+    .shop-hero__title { font-size: 34px; }
+  

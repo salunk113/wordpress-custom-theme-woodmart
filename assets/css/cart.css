@@ -1,0 +1,306 @@
+/* ===== Cart page overall ===== */
+
+body {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+body, html {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: hidden; /* prevents horizontal scroll */
+}
+
+
+.spc-cart-wrap {
+    border: 1px dashed #ddd;
+    padding: 18px;
+    margin-bottom: 24px;
+    background: #fff;
+  }
+  
+
+  .shipping-calculator-button{
+    color: #83b735;
+    text-decoration: none;
+  }
+  /* ===== Free Shipping box ===== */
+  .spc-free-ship-box {
+    border: 2px dashed #e6e6e6;
+    padding: 14px 16px 18px;
+    margin-bottom: 24px;
+    background: #fafafa;
+  }
+  .spc-free-ship-msg {
+    margin: 0 0 10px;
+    font-family: "Lato", Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: #333;
+  }
+  .spc-free-ship-msg .amount { color: #83b735; }
+  .spc-free-ship-msg.success { color: #83b735; }
+  
+  /* Progress bar */
+  .spc-free-ship-progress {
+    position: relative;
+    height: 10px;
+    background: #e9e9e9;
+    border-radius: 6px;
+    /* overflow: hidden; */
+  }
+  .spc-free-ship-bar {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      #83b735,
+      #83b735 10px,
+      #7cad31 10px,
+      #7cad31 20px
+    );
+    transition: width .25s ease;
+  }
+  
+  /* ===== Cart table headings ===== */
+  .woocommerce-cart .shop_table th {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #2a2a2a;
+  }
+  
+  /* Prices & totals in green */
+  .woocommerce-cart .amount,
+  .woocommerce-cart .order-total .amount,
+  .woocommerce-cart .cart-subtotal .amount {
+    color: #83b735;
+    font-weight: 600;
+  }
+  
+  /* Quantity control: - | input | + (compact) */
+  .woocommerce-cart .quantity {
+    display: grid;
+    grid-template-columns: 32px minmax(44px, 56px) 32px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    overflow: hidden;
+    height: 36px;
+  }
+  .woocommerce-cart .quantity .qty {
+    text-align: center;
+    border: 0 !important;
+    /* height: 100%; */
+    font-weight: 600;
+    -moz-appearance: textfield;
+  }
+  .woocommerce-cart .quantity .qty::-webkit-outer-spin-button,
+  .woocommerce-cart .quantity .qty::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  
+  .woocommerce-cart .quantity .qty-btn,
+  .woocommerce-cart .quantity .minus,
+  .woocommerce-cart .quantity .plus {
+    border: 0;
+    background: #f7f7f7;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 36px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .woocommerce-cart .quantity .qty-btn:hover { background: #ededed; }
+  
+  /* Buttons */
+  .woocommerce a.button.alt,
+  .woocommerce button.button.alt,
+  .woocommerce .wc-proceed-to-checkout a.checkout-button {
+    background: #83b735;
+    border-color: #83b735;
+    color: #fff;
+  }
+  .woocommerce a.button.alt:hover,
+  .woocommerce button.button.alt:hover,
+  .woocommerce .wc-proceed-to-checkout a.checkout-button:hover {
+    filter: brightness(0.95);
+    background: #83b735;
+
+  }
+  
+  /* Cart totals box */
+  .woocommerce .cart-collaterals .cart_totals {
+    border: 1px solid #e5e5e5;
+    padding: 20px;
+    width: 100%;
+    background: #fff;
+  }
+  .woocommerce .cart-collaterals .cart_totals h2 {
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 700;
+  }
+  .cart_totals{
+
+  }
+  
+  /* Coupon row */
+  .woocommerce-cart .coupon .button {
+    background: #83b735;
+    border-color: #83b735;
+    color: #fff;
+  }
+  
+  /* Small screens */
+  @media (max-width: 768px) {
+    .spc-cart-wrap { padding: 12px; }
+  }
+  
+
+  .spc-cart-wrap{
+    display: flex;
+  }
+  /* Flex container */
+.spc-cart-wrap.woocommerce-flex-row {
+    display: flex;
+    width: 1400px;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+  }
+  
+  /* Left: cart table */
+  .spc-cart-wrap .cart-main {
+    flex: 2;   /* bigger width */
+    min-width: 0;
+  }
+  
+  /* Right: totals */
+  .spc-cart-wrap .cart-collaterals {
+    flex: 1;   /* smaller width */
+    max-width: 400px;
+  }
+  
+  /* Mobile: stack */
+  @media (max-width: 768px) {
+    .spc-cart-wrap.woocommerce-flex-row {
+      flex-direction: column;
+    }
+    .spc-cart-wrap .cart-collaterals {
+      max-width: 100%;
+    }
+  }
+  
+
+
+  /*  */
+
+  /* Shop Hero Section */
+.shop-hero {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 280px; /* adjust to match your design */
+    display: flex;
+    align-items: center;
+  }
+  
+  .shop-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35); /* darken for text contrast */
+  }
+  
+  .shop-hero__inner {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 16px;
+    color: #fff;
+  }
+  
+  .shop-hero__title {
+    font-size: 56px;
+    line-height: 1.1;
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+  
+  /* Categories row */
+  .shop-hero__categories {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+  }
+  
+  .shop-hero__cat {
+    flex: 0 1 auto;
+  }
+  
+  .shop-hero__cat-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 12px;
+  }
+  
+  .shop-hero__cat-link:hover,
+  .shop-hero__cat-link:focus {
+    text-decoration: none;
+    opacity: 0.9;
+  }
+  
+  /* Simple circular icon placeholder (you can swap for SVGs) */
+  .shop-hero__cat-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: inline-block;
+    opacity: 0.95;
+  }
+  
+  .shop-hero__cat-name {
+    font-family: Lato, Arial, Helvetica, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 16px;
+    line-height: 20px;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0 !important;   /* remove any extra outer space */
+    padding: 0 !important;  /* remove any extra inner space */
+  }
+  
+  .shop-hero__cat-count {
+    font-size: 14px;
+    font-family: Lato, Arial, Helvetica, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    color: rgba(255, 255, 255, 0.6);
+
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1;
+  }
+  
+  /* Responsive */
+  @media (max-width: 992px) {
+    .shop-hero__title { font-size: 42px; }
+  }
+  @media (max-width: 576px) {
+    .shop-hero__title { font-size: 34px; }
+  }
+  

@@ -1,0 +1,91 @@
+.email-section {
+    padding: 0px 0px 0px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;  
+  }
+  .email-section__inner {
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .email-section__title {
+    margin: 0 0 18px;
+    font-size: 28px;
+    letter-spacing: .06em;
+    color: #2e2e2e;
+  }
+  .email-section__form {
+    display: inline-flex;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .email-section__input {
+    min-width: 420px;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    font-size: 16px;
+  }
+  .email-section__btn {
+    background: #7bb636;   /* green like your screenshot */
+    color: #fff;
+    font-weight: 700;
+    border: 0;
+    padding: 14px 24px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .email-section__btn:hover { background: #6aa42f; }
+  
+  .email-section__policy {
+    margin: 12px 0 0;
+    color: #6b6b6b;
+  }
+  .email-section__policy a { color: inherit; font-weight: 700; text-decoration: none; }
+  .email-section__policy a:hover { text-decoration: underline; }
+  
+  .email-section__message {
+    margin-top: 14px;
+    font-weight: 700;
+  }
+  .email-section__message.is-success { color: #6aa42f; } /* “Thanks” */
+  .email-section__message.is-error   { color: #c33; }
+  
+  @media (max-width: 640px){
+    .email-section__form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .email-section__input { min-width: 0; width: 100%; }
+  }
+  
+  .email-section__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  .email-section__media {
+    flex: 0 0 350px; /* width of left image */
+  }
+  
+  .email-section__media img {
+    display: block;
+    width: 350px;
+    height: 300px;
+    /* border-radius: 8px; optional */
+  }
+  
+  .email-section__content {
+    flex: 1 1 auto;
+  }
+  
+  @media (max-width: 900px) {
+    .email-section__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .email-section__media {
+      flex: none;
+      max-width: 100%;
+    }
+  }
+  

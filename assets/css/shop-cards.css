@@ -1,0 +1,127 @@
+/* Card base */
+.fp-product .fp-card {
+    position: relative;
+    border: 1px solid #eee;
+    background: #fff;
+    transition: box-shadow .2s ease;
+    height: 100%;
+  }
+  .fp-product .fp-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  }
+  
+  /* Thumbnail area – make all images same visual size */
+  .fp-thumb img,
+  .fp-hover-media img {
+    width: 100%;
+    aspect-ratio: 1 / 1;   /* square tiles; change to 4/3 if you prefer */
+    object-fit: contain;
+    display: block;
+    background: #fff;
+    padding: 8px;
+  }
+  
+  /* Meta */
+  .fp-meta {
+    text-align: center;
+    padding: 12px 6px 4px;
+  }
+  
+  .fp-title {
+    margin: 6px 0 4px;
+    font-size: 18px;
+    font-weight: 600; /* Lato 600 matches your spec */
+    line-height: 22px;
+  }
+  
+  .fp-title a {
+    color: #1f2327;
+    text-decoration: none;
+  }
+  .fp-title a:hover { text-decoration: underline; }
+  
+  .fp-cats {
+    font-size: 13px;
+    color: #9aa3aa;
+    margin-bottom: 6px;
+  }
+  
+  .fp-price {
+    font-weight: 700;
+    color: #69b32a;
+  }
+  
+  /* Actions (below + hover) */
+  .fp-actions {
+    text-align: center;
+    padding: 10px 12px 14px;
+  }
+  
+  .fp-actions .button,
+  .fp-actions .added_to_cart {
+    display: inline-block;
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-weight: 700;
+  }
+  
+  /* Hover overlay */
+  .fp-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, .96);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 18px;
+    text-align: center;
+    overflow-y: auto; /* in case description is long */
+  }
+  
+  .fp-product:hover .fp-hover {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .fp-hover .fp-desc {
+    color: #5a646c;
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  
+  /* Make grid look good */
+  ul.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 992px) {
+    ul.products { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 576px) {
+    ul.products { grid-template-columns: 1fr; }
+  }
+  
+  /* Remove odd margins you had earlier that push grid off-center */
+  ul.products.columns-3 { margin-left: 0; margin-right: 0; }
+  
+  /* Optional: match your Lato typography everywhere inside cards */
+  .fp-card, .fp-card * {
+    font-family: "Lato", Arial, Helvetica, sans-serif;
+    color: rgb(36, 36, 36);
+  }
+.button.product_type_simple.add_to_cart_button.ajax_add_to_cart{
+    background: #43542b;
+    border: none;
+    color: rgb(197, 24, 24);
+    font-weight: 700;
+}  
+
+
